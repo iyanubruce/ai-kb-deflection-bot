@@ -1,10 +1,9 @@
 # OBS Studio AI Knowledge Base & Deflection Bot
 
-A support-operations portfolio project built around OBS Studio: 15 retrieval-ready troubleshooting articles, a grounded AI deflection bot, a scored 26-case evaluation, and a 2-minute AI-narrated walkthrough.
+A support-operations portfolio project built around OBS Studio: 15 retrieval-ready troubleshooting articles, a grounded AI deflection bot, and a scored 26-case evaluation.
 
 **Live docs:** <https://iyanu-industries.gitbook.io/iyanu-industries-docs>  
 **Live bot:** <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a>  
-**2-minute walkthrough:** <https://iyanubruce.github.io/ai-kb-deflection-bot/>  
 **Repo:** <https://github.com/iyanubruce/ai-kb-deflection-bot>
 
 ## Overview
@@ -22,7 +21,6 @@ A support-operations portfolio project built around OBS Studio: 15 retrieval-rea
 | --- | --- |
 | Public knowledge base | <https://iyanu-industries.gitbook.io/iyanu-industries-docs> |
 | Live bot demo | <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a> |
-| 2-minute walkthrough (AI-narrated) | <https://iyanubruce.github.io/ai-kb-deflection-bot/> |
 | Evaluation summary | [eval/results-summary.md](eval/results-summary.md) |
 | Raw evaluation scores | [eval/results.csv](eval/results.csv) |
 
@@ -108,15 +106,6 @@ The published Botpress Viber agent was tested on all 26 cases in [`eval/test-cas
 
 These are synthetic test-set results, not production ticket deflection. The test cases, rubric, raw scores, and notes are included for review.
 
-## Walkthrough
-
-The [2-minute walkthrough](https://iyanubruce.github.io/ai-kb-deflection-bot/) (AI-narrated, captions included) shows:
-
-1. The published knowledge base and article structure.
-2. A complex in-scope question (macOS black Display Capture + missing game audio) answered with citations to OBS-004 and OBS-005.
-3. A safe escalation for an unsupported Windows 7 / OBS 27 crash requesting registry edits.
-4. The measured evaluation results and iteration from first pass to final pass.
-
 ## Repository guide
 
 | Path | Purpose |
@@ -130,9 +119,7 @@ The [2-minute walkthrough](https://iyanubruce.github.io/ai-kb-deflection-bot/) (
 | [`eval/scoring-rubric.md`](eval/scoring-rubric.md) | Scoring rubric and pass rule |
 | [`eval/results.csv`](eval/results.csv) | Raw scored results |
 | [`eval/results-summary.md`](eval/results-summary.md) | Generated evaluation summary |
-| [`demo/loom-script.md`](demo/loom-script.md) | Walkthrough script / shot list |
 | [`resume/project-entry.md`](resume/project-entry.md) | Resume and LinkedIn copy |
-| [`docs/`](docs/) | Walkthrough video page (GitHub Pages) |
 | [`scripts/validate_kb.py`](scripts/validate_kb.py) | Validates article structure and test-case coverage |
 | [`scripts/score_eval.py`](scripts/score_eval.py) | Computes evaluation metrics from `results.csv` |
 

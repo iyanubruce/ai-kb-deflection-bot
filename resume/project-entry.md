@@ -7,11 +7,11 @@ Final, placeholder-free copy for this project. Use the 3-bullet version when spa
 **OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GitHub](https://github.com/iyanubruce/ai-kb-deflection-bot)
 - **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs).
 - **AI deflection bot:** Configured a grounded support assistant over the KB with article citations, clarifying questions, and refusal/escalation guardrails; live Botpress Viber demo at [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a).
-- **Evaluation:** Scored a 26-case synthetic test set at 26/26 behavior accuracy, 16/16 fully grounded in-scope answers, and 9/9 correct escalation/refusal/safety handling after prompt iteration (first pass: 22/26 fully passing); 2-minute walkthrough: [AI-narrated demo](https://iyanubruce.github.io/ai-kb-deflection-bot/).
+- **Evaluation:** Scored a 26-case synthetic test set at 26/26 behavior accuracy, 16/16 fully grounded in-scope answers, and 9/9 correct escalation/refusal/safety handling after prompt iteration (first pass: 22/26 fully passing).
 
 **If space is tight (2 bullets):**
 - Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; scored 26/26 behavior accuracy on a 26-case synthetic test set with 9/9 correct escalation/refusal/safety handling.
-- Published public docs, live bot demo, and walkthrough: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [Bot demo](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · [Walkthrough](https://iyanubruce.github.io/ai-kb-deflection-bot/)
+- Published public docs and live bot demo: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [Bot demo](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a)
 
 **Skills line to add:** `AI Support Operations, RAG Knowledge Base Design, Prompt Engineering, Evaluation & QA, Escalation Management, Technical Documentation, OBS Studio`
 
@@ -22,7 +22,6 @@ See [`project-entry.tex`](project-entry.tex). It uses the `\resumeProjectHeading
 ## LinkedIn
 
 **Featured section:**
-- Add the walkthrough first: [OBS Studio AI Support KB & Deflection Bot — 2-minute demo](https://iyanubruce.github.io/ai-kb-deflection-bot/).
 - Add the public docs: <https://iyanu-industries.gitbook.io/iyanu-industries-docs>.
 - Add the live bot: <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a>.
 - Add the GitHub repo: <https://github.com/iyanubruce/ai-kb-deflection-bot>.
@@ -35,7 +34,7 @@ See [`project-entry.tex`](project-entry.tex). It uses the `\resumeProjectHeading
 >
 > The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set. After fixing citation and scope gaps found in the first pass, final results were 26/26 behavior-correct, 16/16 fully grounded in-scope answers, 4/4 correct escalations, and 5/5 correct scope/safety refusals (first pass: 22/26 fully passing).
 >
-> Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Bot: [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · Walkthrough: [AI-narrated demo](https://iyanubruce.github.io/ai-kb-deflection-bot/)
+> Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Bot: [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a)
 
 ## 30-second interview answer
 
