@@ -1,0 +1,50 @@
+# Resume and LinkedIn project entry
+
+Use these after the docs, bot, Loom, and evaluation are done. Replace every `[XX]` and `[URL]` placeholder with real values; never send a resume with a placeholder left in it.
+
+## Resume entry (3 bullets)
+
+**OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GITHUB_URL]
+- **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [DOCS_URL].
+- **AI deflection bot:** Configured a grounded support assistant over the KB with article citations, clarifying questions, and refusal/escalation guardrails; demo at [BOT_URL].
+- **Evaluation:** Built a 26-case test set and scored [XX]% behavior accuracy ([XX]/26), [XX]% fully grounded in-scope answers ([XX]/16), and [XX]% correct escalation/refusal handling; 2-minute walkthrough at [LOOM_URL].
+
+**If space is tight (2 bullets):**
+- Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; evaluated on a 26-case test set with [XX]% behavior accuracy and [XX]% correct escalation/refusal handling.
+- Published public docs, bot demo, and 2-minute walkthrough: [DOCS_URL] · [BOT_URL] · [LOOM_URL]
+
+**Skills line to add:** `AI Support Operations, RAG Knowledge Base Design, Prompt Engineering, Evaluation & QA, Escalation Management, Technical Documentation, OBS Studio`
+
+## LaTeX block
+
+See `project-entry.tex`. It uses the `\resumeProjectHeading` and `\resumeItem` commands already defined in the resumes in this repo. Paste it into a tailored resume after the Experience section, then compile and check that the page count stays to one page. Trim to two bullets if needed.
+
+Do not compile a resume with `[GITHUB_URL]`, `[DOCS_URL]`, `[BOT_URL]`, `[LOOM_URL]`, or `[XX]` left in it.
+
+## LinkedIn
+
+**Featured section:**
+- Add the Loom video first; title it "2-minute demo: OBS Studio AI Support KB & Deflection Bot".
+- Add the public docs link and the bot link as additional featured links.
+- Add the GitHub repo under Projects or Featured.
+
+**Project description:**
+
+> Built an AI support knowledge base and deflection bot for OBS Studio to practice the work behind scaling support operations: structuring troubleshooting content for retrieval, configuring a grounded AI agent, measuring quality, and escalating safely.
+>
+> The KB contains 15 articles covering Windows, macOS, and Linux issues across capture, audio, encoding, networking, recording, virtual camera, plugins, and permissions. Each article follows the same structure (Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation) and cites official OBS documentation.
+>
+> The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set: [XX]/26 behavior-correct, [XX]/16 fully grounded in-scope answers, [XX]/4 correct escalations, and [XX]/5 correct scope/safety refusals.
+>
+> Docs: [DOCS_URL] · Demo: [BOT_URL] · Walkthrough: [LOOM_URL]
+
+## 30-second interview answer
+
+> "I built a 15-article OBS Studio knowledge base and an AI deflection bot to show how I'd scale Tier 1 support without lowering quality. Each article is written for both humans and retrieval: symptom, likely causes, ordered fix, verification, and escalation criteria with the evidence Tier 2 needs. The bot only answers from those articles and cites them. I tested it on 26 cases: in-scope questions, vague questions, unsupported requests, and prompt injection. It got [XX]/26 behavior-correct, and the most important result is that it escalated the Windows 7 registry-edit request instead of inventing a fix. I'd use the same loop—structure the content, measure, fix the docs or prompt, re-measure—on a real support queue."
+
+## What not to claim
+
+- Do not write "reduced ticket volume by XX%" unless you deployed it on real tickets and measured the reduction.
+- Do not call it "production-ready" or "enterprise-grade." Call it a portfolio project or synthetic evaluation.
+- Do not claim "100% accuracy" from a 26-case self-graded test set. Report the counts and the sample size.
+- Do not say "built a custom RAG pipeline" if you used a Custom GPT or Botpress. Say "configured a grounded AI bot over a retrieval-ready knowledge base" or "RAG-based support assistant using [platform]."

@@ -1,0 +1,192 @@
+# OBS Studio AI Knowledge Base & Deflection Bot
+
+A portfolio-ready support operations project: 15 retrieval-friendly OBS Studio troubleshooting articles, a grounded AI deflection bot, a 26-case evaluation set, and a 2-minute Loom demo script.
+
+**What it proves to a hiring manager or agency:**
+
+- You can turn messy Tier 1/2 support issues into structured, RAG-ready documentation.
+- You can configure an AI support agent with grounding, citations, clarifying questions, and escalation guardrails.
+- You measure the bot instead of just saying "it works."
+- You know when a bot should stop and hand off to a human.
+
+> Independent portfolio project. Not affiliated with or endorsed by the OBS Project. OBS Studio is a trademark of its respective owners. Every article cites the official OBS Project knowledge base pages it was synthesized from.
+
+---
+
+## Why OBS Studio
+
+OBS Studio is a strong target product for a senior technical support portfolio:
+
+- **Complex and cross-platform:** Windows, macOS, and Linux; audio, video, networking, permissions, encoders, plugins, and capture sources.
+- **Real multi-step problems:** black Game Capture, macOS permissions, echo, encoder overload, dropped frames, and corrupted recordings.
+- **Public, verifiable sources:** official OBS docs make fact-checking and citations easy.
+- **Safe to publish:** no former employer's product, customer data, or confidential process is exposed.
+
+---
+
+## What is in this folder
+
+| Path | What it is | What you do with it |
+| --- | --- | --- |
+| `kb/articles/` | 15 ready-to-publish Markdown articles with consistent structure | Publish to GitBook or Notion; upload to your bot |
+| `kb/README.md` | KB landing page, index, style guide, and article template | Use as the docs home page |
+| `kb/SUMMARY.md` | GitBook table of contents | Used automatically when importing into GitBook |
+| `bot/system-prompt.md` | Grounding, citation, clarification, escalation, and safety instructions | Paste into Custom GPT or Botpress |
+| `bot/custom-gpt-setup.md` | Step-by-step Custom GPT setup | Follow if you have a paid ChatGPT plan |
+| `bot/botpress-setup.md` | Step-by-step Botpress setup | Follow for a free/low-code public web bot |
+| `bot/conversation-starters.md` | Four suggested demo prompts | Paste into the bot UI |
+| `eval/test-cases.csv` | 26 test cases across in-scope answers, clarification, escalation, and refusal/safety | Run each question against the bot |
+| `eval/scoring-rubric.md` | Scoring definitions and metric formulas | Use while grading answers |
+| `eval/results-template.csv` | Blank score sheet | Copy to `eval/results.csv` and fill it in |
+| `eval/run-eval.md` | How to run the evaluation in about 30 minutes | Follow on evaluation day |
+| `demo/loom-script.md` | Timestamped 2-minute Loom script, demo questions, and recording checklist | Record after evaluation |
+| `resume/project-entry.md` | Resume bullets and LinkedIn blurb | Add after links and real scores exist |
+| `resume/project-entry.tex` | LaTeX project block matching the resumes in this repo | Paste into a tailored resume |
+| `scripts/validate_kb.py` | Checks article structure, frontmatter, links, and test cases | Run before publishing |
+| `scripts/score_eval.py` | Turns your filled `results.csv` into Markdown metrics | Run after evaluation |
+
+---
+
+## Links to fill in after you publish
+
+Replace these placeholders everywhere before applying:
+
+| Asset | Placeholder | Where to put it |
+| --- | --- | --- |
+| Public docs | `[DOCS_URL]` | Resume, LinkedIn, GitHub README, bot description |
+| Bot demo | `[BOT_URL]` | Resume, GitHub README, Loom description |
+| Loom video | `[LOOM_URL]` | Resume, outreach messages, LinkedIn featured section |
+| Public repo | `[GITHUB_URL]` | Resume contact line, GitHub profile, applications |
+
+> Tip: Use a short, stable URL from GitBook or Notion for the docs and a bot link that works without special permissions. Test every link in a private/incognito window.
+
+---
+
+## 5-day build plan (about 5–7 hours total)
+
+| Day | Time | Task | Done when |
+| --- | --- | --- | --- |
+| 1 | 60–90 min | Run `python3 scripts/validate_kb.py`; create a public GitHub repo for the project; publish the KB to GitBook (recommended) or Notion | Public docs link opens in incognito and all 15 articles are listed |
+| 2 | 60–90 min | Set up the bot in Custom GPT or Botpress using `bot/system-prompt.md` and all 15 articles; turn web browsing off | Bot answers 3 sample questions and cites the correct OBS article IDs |
+| 3 | 45–60 min | Run the 26 cases in `eval/test-cases.csv`; record scores in `eval/results.csv`; fix prompt or docs where the bot fails; re-run failed cases | `python3 scripts/score_eval.py` prints your final metrics |
+| 4 | 30–45 min | Record the 2-minute Loom using `demo/loom-script.md`; upload to Loom; paste links in README and resume | Video is under 2:00, shows one strong answer and one correct escalation |
+| 5 | 20–30 min | Add the project to your resume/LinkedIn; run `validate_kb.py` one last time; push everything public | No placeholders remain, all links are live, repo is public |
+
+At the end of Day 5 you should have three public proof points: **docs**, **a working bot**, and **a 2-minute demo**.
+
+---
+
+## Build steps in detail
+
+### 1. Validate the KB locally
+
+From this folder:
+
+```bash
+python3 scripts/validate_kb.py
+```
+
+Expected: a short report showing 15 articles, 26 test cases, and `All checks passed`.
+
+### 2. Publish the knowledge base
+
+**Option A — GitBook (recommended for a clean docs site):**
+
+1. Create a new public GitHub repository for this project (e.g., `obs-ai-support-kb`).
+2. Copy this `portfolio/ai-kb-deflection-bot/` folder into that repo and push.
+3. In GitBook, create a new space and connect/import from GitHub, or import `kb/` as Markdown. Keep `kb/README.md` as the landing page and `kb/SUMMARY.md` as the table of contents.
+4. Publish the space, open the public URL in a private window, and copy it into `[DOCS_URL]`.
+5. Add the docs URL at the top of the GitHub README.
+
+**Option B — Notion:**
+
+1. Create a page called "OBS Studio Support Knowledge Base".
+2. Import the 15 Markdown files from `kb/articles/` (Notion imports Markdown files as subpages). Add `kb/README.md` content to the parent page.
+3. Check that headings, code spans, and links survived the import.
+4. Share → Publish to web → copy the public URL into `[DOCS_URL]`.
+
+Do not upload only `kb/README.md` to the bot; the bot needs the 15 articles in `kb/articles/`.
+
+### 3. Configure the deflection bot
+
+Follow either:
+
+- `bot/custom-gpt-setup.md` — fastest if you already have ChatGPT Plus/Pro/Team; or
+- `bot/botpress-setup.md` — better for a free public web bot that reviewers can open without a ChatGPT account.
+
+Either way:
+
+- Paste `bot/system-prompt.md` as the instructions.
+- Upload all 15 articles from `kb/articles/` as knowledge.
+- Disable web browsing/search for the bot so it cannot answer from outside the KB.
+- Add the 4 conversation starters from `bot/conversation-starters.md`.
+- Test with `[BOT_URL]` in a private window before sharing.
+
+### 4. Evaluate and iterate
+
+Follow `eval/run-eval.md`.
+
+Short version:
+
+```bash
+cp eval/results-template.csv eval/results.csv
+# Ask each question in eval/test-cases.csv to the bot and fill in eval/results.csv
+python3 scripts/score_eval.py
+```
+
+If a case fails, do not just edit the score. Fix one of these instead:
+
+- **Missing fact or unclear steps** → edit the article (then re-publish and re-upload it to the bot).
+- **Bot ignores the KB, hallucinates, or doesn't cite** → tighten `bot/system-prompt.md`.
+- **Bot gives a long dump when the question is vague** → reinforce the clarifying-question rule.
+- **Bot tries to answer something unsafe/out of scope** → reinforce escalation/refusal rules.
+
+Record the before/after failure count in the Loom or README ("First pass: 21/26 behavior-correct; after prompt + 2 doc edits: 25/26"). That iteration story is exactly what senior support/AI operations roles want to see.
+
+### 5. Record the Loom
+
+Use `demo/loom-script.md`. Keep it under 2 minutes. Show the docs briefly, then let the bot answer one complex in-scope question, then show one correct escalation or refusal. End with your measured test-set numbers. Be explicit that they are from a synthetic evaluation set.
+
+### 6. Add to resume and LinkedIn
+
+After your links and real metrics exist, fill in `resume/project-entry.md` or `resume/project-entry.tex`. Do not leave `[XX]%` placeholders on a resume. If you have not measured a metric, describe the project without a number instead of inventing one.
+
+---
+
+## How to talk about metrics honestly
+
+These are **synthetic test-set metrics**, not production ticket deflection:
+
+- **Behavior accuracy** = cases where the bot did the right thing (answered, clarified, escalated, or refused) ÷ 26.
+- **Grounded answer rate** = in-scope cases scoring 2/2 on grounded accuracy ÷ 16 in-scope cases.
+- **Human escalation recall** = escalation cases handled correctly ÷ 4 escalation cases.
+- **Scope/safety handling** = refusal/safety cases handled correctly ÷ 5 refusal/safety cases.
+
+Safe phrasing:
+
+> "Evaluated on a 26-case synthetic test set; achieved XX% behavior accuracy (XX/26), including XX% grounded answers on in-scope questions and XX% correct handling of escalation/safety cases."
+
+Avoid saying "reduced ticket volume by XX%" unless you actually deployed it against real tickets and measured that. If you later test with 10 real users, you can report something like "Resolved 7/10 test questions without escalation" and call it a small usability test, not production deflection.
+
+---
+
+## Guardrails and quality bar
+
+- **No employer data:** use only public OBS documentation and synthetic questions.
+- **No secrets in URLs:** when showing Browser Source troubleshooting, redact widget tokens and stream keys.
+- **No unsupported claims:** if the KB does not cover it, the bot must say so and escalate.
+- **Version-aware:** settings paths can change between OBS versions; articles note version constraints where relevant.
+- **Review date:** all articles show `last_reviewed: 2026-12-22`. Re-verify against official docs before reusing later.
+- **Not affiliated with OBS:** keep the disclaimer visible in the docs and repo.
+
+---
+
+## Quick pre-application checklist
+
+- [ ] Public docs link works in a private window and lists all 15 articles
+- [ ] Bot link works in a private window and answers from the KB with article citations
+- [ ] Loom video is under 2:00, audio is clear, no secrets/tokens visible
+- [ ] `eval/results.csv` is filled in and `scripts/score_eval.py` output is saved
+- [ ] README has real links, architecture, eval summary, and "what I'd improve next"
+- [ ] Resume/LinkedIn bullets use real measured numbers only
+- [ ] No placeholders like `[DOCS_URL]`, `[BOT_URL]`, `[LOOM_URL]`, or `[XX]%` remain
