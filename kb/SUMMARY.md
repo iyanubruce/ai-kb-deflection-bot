@@ -1,4 +1,4 @@
-# Table of contents
+# Summary
 
 * [OBS Studio Troubleshooting Knowledge Base](README.md)
 

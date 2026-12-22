@@ -1,0 +1,10 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: Iyanu Industries Docs
+  structure:
+    - type: space
+      key: obs-support-kb
+      title: OBS Studio Support Knowledge Base
+      path: docs
+      content:
+        directory: ./kb
