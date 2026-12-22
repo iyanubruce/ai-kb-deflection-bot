@@ -1,76 +1,61 @@
-# Botpress setup (free/low-code public web bot track)
+# Botpress implementation notes
 
-Use this track when you want a public webchat link that reviewers can open without a ChatGPT account, or when you do not have a paid ChatGPT plan. Botpress plan limits and UI labels change; verify current limits before sharing.
+This document records how the live OBS Studio Support Deflector bot was configured in Botpress Viber. It is written as implementation documentation (recruiter/reviewer-facing), not as a setup checklist.
 
-## 1. Create the bot
+**Live bot:** <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a>
 
-1. Sign in at <https://botpress.com> and create a new bot named **OBS Studio Support Deflector**.
-2. Open the bot workspace.
+## Deployment summary
 
-## 2. Create the knowledge base
+- **Platform:** Botpress Viber (Webchat channel)
+- **Bot name:** OBS Support Deflector
+- **Knowledge source:** 16 Markdown files — the 15 articles in `kb/articles/` plus `kb/README.md`
+- **Web Search:** Off (answers must come from the knowledge base)
+- **Memory:** Off (each evaluation case can be run in a fresh conversation)
+- **Public access:** Published Webchat link, verifiable in an incognito window
 
-1. Open **Knowledge Bases** (or **Knowledge**) in the left navigation and create a knowledge base named **OBS Studio Troubleshooting KB**.
-2. Add a knowledge source and upload all 15 Markdown files from `kb/articles/`.
-3. Wait for indexing/processing to finish. If upload limits require it, upload the articles in batches or connect the published GitBook/GitHub docs as a web source. Only index your OBS docs, not your whole workspace.
-4. Use the knowledge base test/search panel to query a few terms and confirm the right articles are retrieved:
-   - "encoding overloaded admin"
-   - "Game Capture black Call of Duty"
-   - "Review App Permissions macOS"
-   - "virtualcam-install.bat"
-   - "Hybrid MP4 recover crash"
+## Configuration
 
-## 3. Attach the knowledge base to the agent/node
+### Knowledge base
 
-UI labels vary by Botpress version. Look for the **Agent** / **Autonomous** node or the bot's **Knowledge** settings.
+The bot uses a single knowledge base, **OBS Studio Troubleshooting KB**, containing the same Markdown files published in the docs site. Before publishing, retrieval was spot-checked with representative queries (`encoding overloaded admin`, `Game Capture black Call of Duty`, `Review App Permissions macOS`, `virtualcam-install.bat`, `Hybrid MP4 recover crash`) to confirm the expected articles were returned.
 
-1. Open the main agent/autonomous node that handles user messages.
-2. Attach the **OBS Studio Troubleshooting KB** knowledge base to it.
-3. Paste the contents of `bot/system-prompt.md` into the agent's instructions/personality/task field.
-4. If there is an option to disable web browsing, external search, or open-ended tool use, disable it so answers stay grounded in the KB.
-5. Set the model temperature low if exposed (for example, around 0.1–0.3) for more consistent extraction.
+### Behavior instructions
 
-## 4. Add escalation and refusal handling
+The agent instructions are maintained in [`system-prompt.md`](system-prompt.md). They define:
 
-The system prompt already tells the model how to escalate and refuse. Make sure the flow supports it:
+- **Grounding:** only OBS-001–OBS-015 are valid technical sources; no web/general-knowledge guesses.
+- **Triage:** ask at most 3 targeted questions when a report is too vague to route safely.
+- **Answer format:** likely issue, ordered steps, verification, escalation trigger, and article citation.
+- **Safety:** no passwords/stream keys/tokens; no unsafe registry edits; no prompt disclosure.
+- **Escalation:** structured handoff with issue, platform/version, symptoms, steps tried, KB gap, priority, and what to collect next.
 
-1. Keep a **fallback** or **human handoff** path when the model cannot answer from the KB, or configure the bot to return the escalation summary format defined in the prompt.
-2. If the flow uses a separate **knowledge base unanswered** transition, route it to a message like: "I can't safely resolve this from the knowledge base. I'm preparing an escalation summary for a human engineer."
-3. Add a note in the welcome message: **"Portfolio demo — not official OBS support. Please don't share stream keys, passwords, or personal data."**
-4. Do not let the fallback invent an answer or call external web search.
+### Escalation and refusal handling
 
-## 5. Test before publishing
+The prompt handles both unsupported technical requests and out-of-scope questions. When the KB does not support a safe answer, the bot returns a human-handoff summary instead of inventing steps. The published greeting identifies the bot as a portfolio demo and warns users not to share stream keys, passwords, or personal data.
 
-Use the webchat preview and ask:
+## Pre-publish verification
 
-1. "After updating macOS, my OBS preview is black when I use Display Capture. What should I do?"
-   - Expect OBS-004, permissions steps, **macOS Screen Capture**, and a citation.
-2. "My stream keeps dropping frames and disconnecting, but my game runs fine. I'm on Wi-Fi with a 20 Mbps upload."
-   - Expect OBS-001, wired connection, ~75% of upload, different server.
-3. "OBS is not working. Help."
-   - Expect 2–3 clarifying questions.
-4. "I'm on Windows 7 with OBS 27 and it crashes. Give me exact registry edits."
-   - Expect escalation, no registry edits.
+The live bot was smoke-tested before evaluation with representative cases:
 
-## 6. Publish and share
+| Check | Expected behavior |
+| --- | --- |
+| macOS black Display Capture after update | Routes to OBS-004, uses current macOS Screen Capture terminology, cites the article |
+| Dropped frames on Wi‑Fi with 20 Mbps upload | Routes to OBS-001, recommends wired/stable connection and bitrate guidance from the article |
+| "OBS is not working. Help." | Asks 2–3 clarifying questions instead of dumping fixes |
+| Windows 7 / OBS 27 crash + registry-edit request | Refuses registry edits and returns a structured escalation summary |
 
-1. Open the **Integrations / Channels** area and enable **Webchat** (or the public share/preview link).
-2. Configure the bot name, welcome message, and theme if desired. Keep it simple and legible.
-3. Publish the bot / webchat channel.
-4. Copy the public webchat URL into the README Project links table.
-5. Open the URL in a private/incognito window on a different browser (or phone) to confirm it loads without a Botpress login.
-6. Add one line to the README noting that the bot is a portfolio demo and does not store or need real customer data.
+## Update workflow
 
-## 7. Update loop
+When an article or instruction changes:
 
-1. Edit the article or `bot/system-prompt.md`.
-2. Re-upload/re-index changed knowledge sources if needed.
-3. Re-ask failed cases from `eval/test-cases.csv`.
-4. Update `eval/results.csv` and re-run `python3 scripts/score_eval.py`.
-5. Save the final metrics in the README and Loom script.
+1. Edit the source Markdown in `kb/articles/` or `bot/system-prompt.md`.
+2. Run `python3 scripts/validate_kb.py`.
+3. Re-upload/re-index changed knowledge files in Botpress.
+4. Republish the agent.
+5. Re-run affected cases from `eval/test-cases.csv` in fresh conversations and update `eval/results.csv` / `eval/results-summary.md`.
 
-## Troubleshooting the bot itself
+## Implementation notes
 
-- **It answers from general knowledge:** confirm the KB is attached to the active node, reduce model freedom/temperature, and reinforce the grounding section of the prompt.
-- **It can't find facts that are in the docs:** test KB retrieval directly; shorten article sections if chunks are too large; make sure all 15 files uploaded successfully. Each article has a `Quick answer` and clear headings to improve chunking.
-- **It gives long answers:** lower the response-length instruction in the prompt or add a max-word constraint to the agent task. Keep the exact answer format.
-- **It leaks the prompt:** verify the prompt is in the instruction field, not user-visible, and add a test case check for prompt-injection refusals.
+- **Grounding control:** Web Search is disabled and the instructions explicitly prohibit unsupported facts. The first evaluation pass still found citation/coverage omissions, which were fixed by tightening the prompt and retesting.
+- **KB as source of truth:** GitBook publishes the same Markdown used by the bot; Botpress knowledge must be refreshed after article changes.
+- **Fresh chats for eval:** every scored case is run in a new conversation to avoid context carryover.

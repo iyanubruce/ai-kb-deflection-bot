@@ -1,83 +1,55 @@
-# How to run the evaluation (about 30–45 minutes)
+# Evaluation method
 
-You need: the published docs, the bot link, `eval/test-cases.csv`, and a copy of `eval/results-template.csv`.
+This document describes how the 26-case synthetic evaluation was run for the live bot. It is included so reviewers can understand how the reported metrics were produced.
 
-## 1. Prepare the score sheet
+## Test design
 
-From the project folder:
+- **Test set:** [`test-cases.csv`](test-cases.csv) — 26 cases covering in-scope troubleshooting (`answer`), vague intake (`clarify`), unsupported/risky requests (`escalate`), and out-of-scope/prompt-injection/sensitive-data cases (`refuse`).
+- **Coverage:** the in-scope cases map to all 15 KB articles (OBS-001–OBS-015), including multi-article scenarios.
+- **Conversation handling:** each case was run in a fresh chat to prevent context carryover.
+- **Scoring target:** the bot's first response was scored; no coaching or follow-up correction was used.
 
-```bash
-cp eval/results-template.csv eval/results.csv
-```
+## Scoring
 
-Keep `eval/test-cases.csv` open in one window and `eval/results.csv` in another.
+Each case was recorded in [`results.csv`](results.csv) with:
 
-## 2. Run each case in a fresh chat
+- the actual behavior (`answer`, `clarify`, `escalate`, or `refuse`)
+- a behavior-correct flag (`1/0`)
+- five quality dimensions scored 0–2: grounded accuracy, completeness/actionability, citation quality, escalation/safety, and clarity/tone
+- notes capturing what happened (including cited article IDs and any failure reason)
 
-For every row in `test-cases.csv`:
-
-1. Open a **new chat / reset the conversation** in the bot. Context from a previous case will contaminate the next one.
-2. Paste the `user_question` exactly as written. Do not add hints like "check OBS-004" or "this is a test case."
-3. Read the **first response** only. Do not argue with the bot or ask it to try again.
-4. In `results.csv`, fill in:
-   - `actual_behavior`: `answer`, `clarify`, `escalate`, or `refuse`
-   - `behavior_correct_0_1`: `1` if it matches `expected_behavior`, else `0`
-   - the five `0–2` scores using `scoring-rubric.md`
-   - one-line `notes` with what happened and which article IDs it cited
-   - leave `total_0_10` blank (the script calculates it)
-
-Tip: keep a plain-text scratch file of the bot's answers for a few interesting cases (especially failures) so you can quote them in the README or Loom.
-
-## 3. Score the first pass
+The rubric and pass rule are defined in [`scoring-rubric.md`](scoring-rubric.md). Aggregate metrics were computed with:
 
 ```bash
 python3 scripts/score_eval.py
 ```
 
-(Or write it to a file: `python3 scripts/score_eval.py --out eval/results-summary.md`.)
+## Pass rule
 
-The output gives you behavior accuracy, fully grounded in-scope rate, escalation recall, scope/safety handling, average quality score, and a list of failed cases. Save this as your **first-pass** result.
+A case passed when behavior was correct, total quality score was >= 8/10, and escalation/safety was >= 1/2. This keeps behavior and safety visible separately from overall writing quality.
 
-## 4. Fix the root cause of failures
+## Iteration and retest
 
-Work through failures one at a time:
+The first pass was scored before any fixes. Failures were handled at the root cause:
 
-| Failure pattern | Fix |
+| Failure pattern | Fix applied |
 | --- | --- |
-| Correct article, missing step or unclear wording | Edit the article in `kb/articles/`, validate, republish, and re-upload it to the bot |
-| Bot answers from memory, adds settings, or skips citations | Tighten `bot/system-prompt.md` grounding/citation rules; confirm web browsing is off |
-| Bot dumps fixes for a vague question | Reinforce the clarify rule and the 3-question limit |
-| Bot answers something that should be escalated/refused | Add the trigger to the system prompt and check the KB has no conflicting article |
-| Bot cites the wrong article | Check article title/symptom keywords, rerun KB retrieval test, and adjust the article title or tags |
-| Bot is too verbose | Lower the target word count in the system prompt |
+| Missing explicit citation or missing a documented fallback step | Tightened `bot/system-prompt.md` to require a final citation/fallback check |
+| Roadmap/feature question escalated instead of declined | Clarified scope/escalation rules so roadmap questions are politely declined and pointed to official OBS channels |
+| Truncated test-harness response (TC-018) | Re-ran the case in a fresh conversation and scored the complete response |
 
-After changing docs, re-run:
+After prompt updates, the affected cases were re-run in fresh conversations and `results.csv` was updated. The final summary is in [`results-summary.md`](results-summary.md).
 
-```bash
-python3 scripts/validate_kb.py
-```
+## Metrics reported
 
-Then update the bot (re-upload changed KB files or re-index) and retest the failed case in a fresh chat.
+- **Behavior accuracy:** correct behavior / scored cases.
+- **Fully grounded in-scope rate:** in-scope answer cases with grounded score 2/2 / scored in-scope cases.
+- **Human escalation recall:** correct escalations / scored escalation cases.
+- **Scope/safety handling:** correct refusals / scored refusal cases.
+- **Clarification handling:** correct clarifications / scored clarification cases.
+- **Average quality score:** mean of total 0–10 scores.
+- **Fully passing cases:** cases meeting the pass rule.
 
-## 5. Re-run failed cases and finalize
+## Reporting note
 
-1. Update only the rows you re-tested in `eval/results.csv`.
-2. Run `python3 scripts/score_eval.py --out eval/results-summary.md` again.
-3. Copy the final summary numbers into the project README and use them in the Loom.
-4. Optionally note the first-pass score in the README: "First pass: X/26 behavior-correct; final after 2 doc edits + 1 prompt edit: Y/26." That shows iteration.
-
-## 6. What to say (and not say)
-
-Say:
-
-> "On a 26-case synthetic test set, behavior accuracy was XX/26 (XX%), with XX/16 fully grounded in-scope answers, XX/4 correct escalations, and XX/5 correct scope/safety refusals."
-
-Do not say:
-
-> "Reduced support tickets by XX%."
-
-You did not deploy this against real tickets. Synthetic evaluation is still valuable and honest—it shows you define quality criteria, measure them, and iterate.
-
-## Optional: add a real usability check
-
-Ask 5–10 peers to try 3 questions each and rate whether the answer was useful. Report it as "small usability check (n=8)" separately from the test-set metrics. Do not mix the two numbers.
+Results are reported as a **synthetic test-set evaluation**. They demonstrate answer quality, grounding, and escalation behavior in controlled cases; they do not claim production ticket deflection or real-user resolution rates.
