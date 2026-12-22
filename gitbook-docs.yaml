@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: Iyanu Industries Docs
+  title: OBS Studio Support Docs
   structure:
     - type: space
       key: obs-support-kb
