@@ -2,6 +2,9 @@
 
 A portfolio-ready support operations project: 15 retrieval-friendly OBS Studio troubleshooting articles, a grounded AI deflection bot, a 26-case evaluation set, and a 2-minute Loom demo script.
 
+**Live docs:** <https://iyanu-industries.gitbook.io/iyanu-industries-docs>  
+**Repo:** <https://github.com/iyanubruce/ai-kb-deflection-bot>
+
 **What it proves to a hiring manager or agency:**
 
 - You can turn messy Tier 1/2 support issues into structured, RAG-ready documentation.
@@ -47,18 +50,16 @@ OBS Studio is a strong target product for a senior technical support portfolio:
 
 ---
 
-## Links to fill in after you publish
+## Project links
 
-Replace these placeholders everywhere before applying:
-
-| Asset | Placeholder | Where to put it |
+| Asset | Link | Status |
 | --- | --- | --- |
-| Public docs | `[DOCS_URL]` | Resume, LinkedIn, GitHub README, bot description |
-| Bot demo | `[BOT_URL]` | Resume, GitHub README, Loom description |
-| Loom video | `[LOOM_URL]` | Resume, outreach messages, LinkedIn featured section |
-| Public repo | `[GITHUB_URL]` | Resume contact line, GitHub profile, applications |
+| Public docs | <https://iyanu-industries.gitbook.io/iyanu-industries-docs> | Live |
+| Bot demo | `[BOT_URL]` | Add after bot setup |
+| Loom video | `[LOOM_URL]` | Add after recording |
+| Public repo | <https://github.com/iyanubruce/ai-kb-deflection-bot> | Live |
 
-> Tip: Use a short, stable URL from GitBook or Notion for the docs and a bot link that works without special permissions. Test every link in a private/incognito window.
+> Tip: Use a bot link that works without special permissions. Test every link in a private/incognito window before applying.
 
 ---
 
@@ -95,15 +96,15 @@ Expected: a short report showing 15 articles, 26 test cases, and `All checks pas
 1. Create a new public GitHub repository for this project (e.g., `obs-ai-support-kb`).
 2. Copy this `portfolio/ai-kb-deflection-bot/` folder into that repo and push.
 3. In GitBook, create a new space and connect/import from GitHub, or import `kb/` as Markdown. Keep `kb/README.md` as the landing page and `kb/SUMMARY.md` as the table of contents.
-4. Publish the space, open the public URL in a private window, and copy it into `[DOCS_URL]`.
-5. Add the docs URL at the top of the GitHub README.
+4. Publish the space, open the public URL in a private window, and confirm it matches the live docs link in the **Project links** table.
+5. Keep the docs URL at the top of this README and in the GitHub repository homepage field.
 
 **Option B — Notion:**
 
 1. Create a page called "OBS Studio Support Knowledge Base".
 2. Import the 15 Markdown files from `kb/articles/` (Notion imports Markdown files as subpages). Add `kb/README.md` content to the parent page.
 3. Check that headings, code spans, and links survived the import.
-4. Share → Publish to web → copy the public URL into `[DOCS_URL]`.
+4. Share → Publish to web → add the public URL to the **Project links** table.
 
 Do not upload only `kb/README.md` to the bot; the bot needs the 15 articles in `kb/articles/`.
 
@@ -183,10 +184,11 @@ Avoid saying "reduced ticket volume by XX%" unless you actually deployed it agai
 
 ## Quick pre-application checklist
 
-- [ ] Public docs link works in a private window and lists all 15 articles
+- [x] Public docs link works in a private window and lists all 15 articles
+- [x] GitHub repo homepage points to the live docs
 - [ ] Bot link works in a private window and answers from the KB with article citations
 - [ ] Loom video is under 2:00, audio is clear, no secrets/tokens visible
 - [ ] `eval/results.csv` is filled in and `scripts/score_eval.py` output is saved
 - [ ] README has real links, architecture, eval summary, and "what I'd improve next"
 - [ ] Resume/LinkedIn bullets use real measured numbers only
-- [ ] No placeholders like `[DOCS_URL]`, `[BOT_URL]`, `[LOOM_URL]`, or `[XX]%` remain
+- [ ] No unresolved placeholders like `[BOT_URL]`, `[LOOM_URL]`, or `[XX]%` remain

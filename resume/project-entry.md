@@ -4,14 +4,14 @@ Use these after the docs, bot, Loom, and evaluation are done. Replace every `[XX
 
 ## Resume entry (3 bullets)
 
-**OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GITHUB_URL]
-- **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [DOCS_URL].
+**OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GitHub](https://github.com/iyanubruce/ai-kb-deflection-bot)
+- **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs).
 - **AI deflection bot:** Configured a grounded support assistant over the KB with article citations, clarifying questions, and refusal/escalation guardrails; demo at [BOT_URL].
 - **Evaluation:** Built a 26-case test set and scored [XX]% behavior accuracy ([XX]/26), [XX]% fully grounded in-scope answers ([XX]/16), and [XX]% correct escalation/refusal handling; 2-minute walkthrough at [LOOM_URL].
 
 **If space is tight (2 bullets):**
 - Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; evaluated on a 26-case test set with [XX]% behavior accuracy and [XX]% correct escalation/refusal handling.
-- Published public docs, bot demo, and 2-minute walkthrough: [DOCS_URL] · [BOT_URL] · [LOOM_URL]
+- Published public docs, bot demo, and 2-minute walkthrough: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [BOT_URL] · [LOOM_URL]
 
 **Skills line to add:** `AI Support Operations, RAG Knowledge Base Design, Prompt Engineering, Evaluation & QA, Escalation Management, Technical Documentation, OBS Studio`
 
@@ -19,7 +19,7 @@ Use these after the docs, bot, Loom, and evaluation are done. Replace every `[XX
 
 See `project-entry.tex`. It uses the `\resumeProjectHeading` and `\resumeItem` commands already defined in the resumes in this repo. Paste it into a tailored resume after the Experience section, then compile and check that the page count stays to one page. Trim to two bullets if needed.
 
-Do not compile a resume with `[GITHUB_URL]`, `[DOCS_URL]`, `[BOT_URL]`, `[LOOM_URL]`, or `[XX]` left in it.
+Do not compile a resume with `[BOT_URL]`, `[LOOM_URL]`, or `[XX]` left in it.
 
 ## LinkedIn
 
@@ -36,7 +36,7 @@ Do not compile a resume with `[GITHUB_URL]`, `[DOCS_URL]`, `[BOT_URL]`, `[LOOM_U
 >
 > The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set: [XX]/26 behavior-correct, [XX]/16 fully grounded in-scope answers, [XX]/4 correct escalations, and [XX]/5 correct scope/safety refusals.
 >
-> Docs: [DOCS_URL] · Demo: [BOT_URL] · Walkthrough: [LOOM_URL]
+> Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Demo: [BOT_URL] · Walkthrough: [LOOM_URL]
 
 ## 30-second interview answer
 

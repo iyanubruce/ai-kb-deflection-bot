@@ -86,6 +86,6 @@ Do not fake it or edit the recording to hide a failure. Stop, note the failure, 
 1. Record at 1080p if possible; keep audio clear and levels steady.
 2. Trim leading/trailing dead air in Loom so the final video is under 2:00.
 3. Title: **OBS Studio AI Support KB & Deflection Bot — 2-Minute Demo**
-4. Description: one sentence on what it is, plus `[DOCS_URL]`, `[BOT_URL]`, and `[GITHUB_URL]`.
+4. Description: one sentence on what it is, plus the docs link (https://iyanu-industries.gitbook.io/iyanu-industries-docs), the bot link (`[BOT_URL]`), and the repo link (https://github.com/iyanubruce/ai-kb-deflection-bot).
 5. Copy the Loom share link into `[LOOM_URL]` in the README, resume, and LinkedIn featured section.
 6. Watch your own video once with sound before sharing; check that no stream keys, widget tokens, email notifications, or personal tabs are visible.
