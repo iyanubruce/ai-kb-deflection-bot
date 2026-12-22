@@ -24,6 +24,16 @@ A support-operations portfolio project built around OBS Studio: 15 retrieval-rea
 | Evaluation summary | [eval/results-summary.md](eval/results-summary.md) |
 | Raw evaluation scores | [eval/results.csv](eval/results.csv) |
 
+## Preview
+
+| Knowledge base (published docs) | Grounded bot answer (cites OBS-004 + OBS-005) |
+| --- | --- |
+| ![OBS Studio Support Docs home page](assets/preview-docs-home.jpg) | ![Bot answer citing OBS-004 and OBS-005](assets/preview-bot-answer.jpg) |
+
+| Article structure (OBS-004) | Safe escalation (unsupported registry-edit request) |
+| --- | --- |
+| ![OBS-004 article showing structured troubleshooting sections](assets/preview-article-obs004.jpg) | ![Bot escalation summary for unsupported Windows 7 registry request](assets/preview-bot-escalation.jpg) |
+
 ## Why OBS Studio
 
 OBS Studio is a realistic support target: it is cross-platform (Windows, macOS, Linux) and spans audio, video, networking, permissions, encoders, plugins, and capture sources. The same issue often has different causes by platform or version, which makes it a good test of structured troubleshooting, grounding, and escalation judgment.
