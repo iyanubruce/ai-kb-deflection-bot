@@ -1,6 +1,6 @@
 # Botpress implementation notes
 
-This document records how the live OBS Studio Support Deflector bot was configured in Botpress Viber. It is written as implementation documentation (recruiter/reviewer-facing), not as a setup checklist.
+This document records how the live OBS Studio Support Deflector bot was configured in Botpress Viber.
 
 **Live bot:** <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a>
 

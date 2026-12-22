@@ -2,7 +2,7 @@
 
 **Asset:** [AI-narrated walkthrough (1:57)](https://iyanubruce.github.io/ai-kb-deflection-bot/)  
 **Format:** AI voiceover (disclosed on-screen and in captions), screen recording, English captions  
-**Audience:** Recruiters/hiring managers evaluating support operations, technical documentation, and AI support judgment.
+**Length:** 1:57
 
 ## Goal
 

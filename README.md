@@ -7,12 +7,12 @@ A support-operations portfolio project built around OBS Studio: 15 retrieval-rea
 **2-minute walkthrough:** <https://iyanubruce.github.io/ai-kb-deflection-bot/>  
 **Repo:** <https://github.com/iyanubruce/ai-kb-deflection-bot>
 
-## What this project demonstrates
+## Overview
 
-- **Support documentation for retrieval:** 15 OBS Studio troubleshooting articles written with a consistent structure so both humans and a bot can locate the right fix quickly.
-- **Grounded AI deflection:** a Botpress Viber support assistant configured to answer only from the knowledge base, cite article IDs, ask targeted clarifying questions, and escalate safely when the docs do not support an answer.
-- **Quality measurement:** a 26-case synthetic evaluation covering in-scope answers, vague reports, unsupported requests, and prompt-injection attempts, with before/after iteration.
-- **Safe escalation:** unsupported legacy/registry requests and out-of-scope questions produce a structured handoff instead of guessed fixes.
+- **Support knowledge base:** 15 OBS Studio troubleshooting articles structured for fast lookup and retrieval (symptom, likely causes, step-by-step fix, verification, escalation).
+- **Grounded deflection bot:** a Botpress Viber support assistant configured to answer only from the knowledge base, cite article IDs, ask targeted clarifying questions, and escalate when the docs do not support a safe answer.
+- **Measured quality:** a 26-case synthetic evaluation covering in-scope answers, vague reports, unsupported requests, and prompt-injection attempts, including before/after iteration.
+- **Safe handoff:** unsupported legacy/registry requests and out-of-scope questions return a structured escalation summary instead of guessed fixes.
 
 > Independent portfolio project. Not affiliated with or endorsed by the OBS Project. OBS Studio is a trademark of its respective owners. Articles cite the official OBS Project documentation they were synthesized from.
 
