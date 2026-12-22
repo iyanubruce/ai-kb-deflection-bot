@@ -6,5 +6,6 @@ site:
       key: obs-support-kb
       title: OBS Studio Support Knowledge Base
       path: docs
+      default: true
       content:
         directory: ./kb
