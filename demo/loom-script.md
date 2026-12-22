@@ -63,7 +63,7 @@
 
 *[Switch back to the docs tab or a simple slide showing the metrics. Use your real numbers from `eval/results-summary.md`.]*
 
-> "I tested it against 26 cases: [XX]/26 behavior accuracy, [XX]/16 fully grounded in-scope answers, [XX]/4 correct escalations, and [XX]/5 correct scope and safety refusals. The docs and bot are linked below. I'd use this same workflow—structure the knowledge, measure quality, and escalate cleanly—to reduce repeat tickets on a support team."
+> "I tested it against 26 cases: 26/26 behavior accuracy, 16/16 fully grounded in-scope answers, 4/4 correct escalations, and 5/5 correct scope and safety refusals. The docs and bot are linked below. I'd use this same workflow—structure the knowledge, measure quality, and escalate cleanly—to reduce repeat tickets on a support team."
 
 ---
 
@@ -71,7 +71,7 @@
 
 If your first pass had failures and you fixed them, add this before the final sentence (trim elsewhere to stay under 2:00):
 
-> "The first pass caught a few gaps; after tightening two articles and the prompt, it improved from [XX]/26 to [XX]/26."
+> "The first pass caught a few gaps; after tightening the prompt, behavior accuracy improved from 25/26 to 26/26 and fully passing cases from 22/26 to 26/26."
 
 This is strong evidence of iteration and quality ownership.
 

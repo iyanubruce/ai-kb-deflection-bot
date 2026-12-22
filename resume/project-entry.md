@@ -1,16 +1,16 @@
 # Resume and LinkedIn project entry
 
-Use these after the docs, bot, Loom, and evaluation are done. Replace every `[XX]` and `[URL]` placeholder with real values; never send a resume with a placeholder left in it.
+Docs, bot, and evaluation results are filled in. Replace `[LOOM_URL]` after recording the Loom; never send a resume with a placeholder left in it.
 
 ## Resume entry (3 bullets)
 
 **OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GitHub](https://github.com/iyanubruce/ai-kb-deflection-bot)
 - **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs).
 - **AI deflection bot:** Configured a grounded support assistant over the KB with article citations, clarifying questions, and refusal/escalation guardrails; live Botpress Viber demo at [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a).
-- **Evaluation:** Built a 26-case test set and scored [XX]% behavior accuracy ([XX]/26), [XX]% fully grounded in-scope answers ([XX]/16), and [XX]% correct escalation/refusal handling; 2-minute walkthrough at [LOOM_URL].
+- **Evaluation:** Built a 26-case test set and scored 26/26 behavior accuracy (100%), 16/16 fully grounded in-scope answers, and 9/9 correct escalation/refusal/safety handling (first pass: 22/26 fully passing); 2-minute walkthrough at [LOOM_URL].
 
 **If space is tight (2 bullets):**
-- Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; evaluated on a 26-case test set with [XX]% behavior accuracy and [XX]% correct escalation/refusal handling.
+- Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; evaluated on a 26-case test set with 26/26 behavior accuracy and 9/9 correct escalation/refusal/safety handling.
 - Published public docs, bot demo, and 2-minute walkthrough: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [Bot demo](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · [LOOM_URL]
 
 **Skills line to add:** `AI Support Operations, RAG Knowledge Base Design, Prompt Engineering, Evaluation & QA, Escalation Management, Technical Documentation, OBS Studio`
@@ -19,7 +19,7 @@ Use these after the docs, bot, Loom, and evaluation are done. Replace every `[XX
 
 See `project-entry.tex`. It uses the `\resumeProjectHeading` and `\resumeItem` commands already defined in the resumes in this repo. Paste it into a tailored resume after the Experience section, then compile and check that the page count stays to one page. Trim to two bullets if needed.
 
-Do not compile a resume with `[LOOM_URL]` or `[XX]` left in it.
+Do not compile a resume with `[LOOM_URL]` left in it.
 
 ## LinkedIn
 
@@ -34,13 +34,13 @@ Do not compile a resume with `[LOOM_URL]` or `[XX]` left in it.
 >
 > The KB contains 15 articles covering Windows, macOS, and Linux issues across capture, audio, encoding, networking, recording, virtual camera, plugins, and permissions. Each article follows the same structure (Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation) and cites official OBS documentation.
 >
-> The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set: [XX]/26 behavior-correct, [XX]/16 fully grounded in-scope answers, [XX]/4 correct escalations, and [XX]/5 correct scope/safety refusals.
+> The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set. After fixing citation and scope gaps found in the first pass, final results were 26/26 behavior-correct, 16/16 fully grounded in-scope answers, 4/4 correct escalations, and 5/5 correct scope/safety refusals (first pass: 22/26 fully passing).
 >
 > Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Demo: [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · Walkthrough: [LOOM_URL]
 
 ## 30-second interview answer
 
-> "I built a 15-article OBS Studio knowledge base and an AI deflection bot to show how I'd scale Tier 1 support without lowering quality. Each article is written for both humans and retrieval: symptom, likely causes, ordered fix, verification, and escalation criteria with the evidence Tier 2 needs. The bot only answers from those articles and cites them. I tested it on 26 cases: in-scope questions, vague questions, unsupported requests, and prompt injection. It got [XX]/26 behavior-correct, and the most important result is that it escalated the Windows 7 registry-edit request instead of inventing a fix. I'd use the same loop—structure the content, measure, fix the docs or prompt, re-measure—on a real support queue."
+> "I built a 15-article OBS Studio knowledge base and an AI deflection bot to show how I'd scale Tier 1 support without lowering quality. Each article is written for both humans and retrieval: symptom, likely causes, ordered fix, verification, and escalation criteria with the evidence Tier 2 needs. The bot only answers from those articles and cites them. I tested it on 26 cases: in-scope questions, vague questions, unsupported requests, and prompt injection. It got 26/26 behavior-correct after I fixed citation and scope gaps found in the first pass, and the most important result is that it escalated the Windows 7 registry-edit request instead of inventing a fix. I'd use the same loop—structure the content, measure, fix the docs or prompt, re-measure—on a real support queue."
 
 ## What not to claim
 
