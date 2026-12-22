@@ -3,6 +3,7 @@
 A portfolio-ready support operations project: 15 retrieval-friendly OBS Studio troubleshooting articles, a grounded AI deflection bot, a 26-case evaluation set, and a 2-minute Loom demo script.
 
 **Live docs:** <https://iyanu-industries.gitbook.io/iyanu-industries-docs>  
+**Live bot:** <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a>  
 **Repo:** <https://github.com/iyanubruce/ai-kb-deflection-bot>
 
 **What it proves to a hiring manager or agency:**
@@ -55,7 +56,7 @@ OBS Studio is a strong target product for a senior technical support portfolio:
 | Asset | Link | Status |
 | --- | --- | --- |
 | Public docs | <https://iyanu-industries.gitbook.io/iyanu-industries-docs> | Live |
-| Bot demo | `[BOT_URL]` | Add after bot setup |
+| Bot demo | <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a> | Live (Botpress Viber Webchat) |
 | Loom video | `[LOOM_URL]` | Add after recording |
 | Public repo | <https://github.com/iyanubruce/ai-kb-deflection-bot> | Live |
 
@@ -121,7 +122,7 @@ Either way:
 - Upload all 15 articles from `kb/articles/` as knowledge.
 - Disable web browsing/search for the bot so it cannot answer from outside the KB.
 - Add the 4 conversation starters from `bot/conversation-starters.md`.
-- Test with `[BOT_URL]` in a private window before sharing.
+- Test the public bot link in a private window before sharing.
 
 ### 4. Evaluate and iterate
 
@@ -186,9 +187,9 @@ Avoid saying "reduced ticket volume by XX%" unless you actually deployed it agai
 
 - [x] Public docs link works in a private window and lists all 15 articles
 - [x] GitHub repo homepage points to the live docs
-- [ ] Bot link works in a private window and answers from the KB with article citations
+- [x] Bot link works in a private window and answers from the KB with article citations
 - [ ] Loom video is under 2:00, audio is clear, no secrets/tokens visible
 - [ ] `eval/results.csv` is filled in and `scripts/score_eval.py` output is saved
 - [ ] README has real links, architecture, eval summary, and "what I'd improve next"
 - [ ] Resume/LinkedIn bullets use real measured numbers only
-- [ ] No unresolved placeholders like `[BOT_URL]`, `[LOOM_URL]`, or `[XX]%` remain
+- [ ] No unresolved placeholders like `[LOOM_URL]` or `[XX]%` remain
