@@ -35,7 +35,7 @@ In **Conversation starters**, paste the starters from `bot/conversation-starters
 
 1. Click **Create** / **Save** (top right).
 2. Choose the broadest sharing option available to you. Depending on your plan/workspace, this is typically **Anyone with the link**; workspace-only options will not work for external recruiters.
-3. Copy the share link into `[BOT_URL]` in the project README and resume.
+3. Copy the share link into the README Project links table and resume.
 4. Open the link in a private/incognito window (or ask a friend) to verify an external reviewer can use it. If it requires a ChatGPT login, say so in the README and consider adding a Botpress webchat link as the no-login option.
 
 ## 5. Smoke test before evaluation

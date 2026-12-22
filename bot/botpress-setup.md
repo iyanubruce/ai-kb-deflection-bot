@@ -56,7 +56,7 @@ Use the webchat preview and ask:
 1. Open the **Integrations / Channels** area and enable **Webchat** (or the public share/preview link).
 2. Configure the bot name, welcome message, and theme if desired. Keep it simple and legible.
 3. Publish the bot / webchat channel.
-4. Copy the public webchat URL into `[BOT_URL]`.
+4. Copy the public webchat URL into the README Project links table.
 5. Open the URL in a private/incognito window on a different browser (or phone) to confirm it loads without a Botpress login.
 6. Add one line to the README noting that the bot is a portfolio demo and does not store or need real customer data.
 

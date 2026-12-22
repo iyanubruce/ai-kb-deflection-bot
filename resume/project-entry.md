@@ -1,17 +1,17 @@
 # Resume and LinkedIn project entry
 
-Docs, bot, and evaluation results are filled in. Replace `[LOOM_URL]` after recording the Loom; never send a resume with a placeholder left in it.
+Docs, bot, evaluation results, and the resume copy are filled in and placeholder-free. When the Loom is recorded, add it using the optional snippet in "When the Loom is recorded" below.
 
 ## Resume entry (3 bullets)
 
 **OBS Studio AI Support Knowledge Base & Deflection Bot** — *Independent portfolio project* | [GitHub](https://github.com/iyanubruce/ai-kb-deflection-bot)
 - **Knowledge base:** Authored 15 retrieval-ready OBS Studio troubleshooting articles using a consistent Symptom → Likely Cause → Step-by-Step Fix → Verification → Tier 2/3 Escalation structure; published docs at [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs).
 - **AI deflection bot:** Configured a grounded support assistant over the KB with article citations, clarifying questions, and refusal/escalation guardrails; live Botpress Viber demo at [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a).
-- **Evaluation:** Built a 26-case test set and scored 26/26 behavior accuracy (100%), 16/16 fully grounded in-scope answers, and 9/9 correct escalation/refusal/safety handling (first pass: 22/26 fully passing); 2-minute walkthrough at [LOOM_URL].
+- **Evaluation:** Built a 26-case test set and scored 26/26 behavior accuracy (100%), 16/16 fully grounded in-scope answers, and 9/9 correct escalation/refusal/safety handling (first pass: 22/26 fully passing).
 
 **If space is tight (2 bullets):**
 - Built a 15-article OBS Studio support KB and grounded AI deflection bot with citations, clarifying questions, and escalation guardrails; evaluated on a 26-case test set with 26/26 behavior accuracy and 9/9 correct escalation/refusal/safety handling.
-- Published public docs, bot demo, and 2-minute walkthrough: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [Bot demo](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · [LOOM_URL]
+- Published public docs and live bot demo: [Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · [Bot demo](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a)
 
 **Skills line to add:** `AI Support Operations, RAG Knowledge Base Design, Prompt Engineering, Evaluation & QA, Escalation Management, Technical Documentation, OBS Studio`
 
@@ -19,7 +19,20 @@ Docs, bot, and evaluation results are filled in. Replace `[LOOM_URL]` after reco
 
 See `project-entry.tex`. It uses the `\resumeProjectHeading` and `\resumeItem` commands already defined in the resumes in this repo. Paste it into a tailored resume after the Experience section, then compile and check that the page count stays to one page. Trim to two bullets if needed.
 
-Do not compile a resume with `[LOOM_URL]` left in it.
+All links in the main bullets are live; no placeholders remain. Add the Loom only after it is recorded.
+
+## When the Loom is recorded
+
+Add the Loom link in these places:
+
+- **README:** replace the "Pending recording" status in the Project links table.
+- **3-bullet resume version:** append `; 2-minute walkthrough: <LOOM_URL>` to the Evaluation bullet.
+- **2-bullet resume version:** append ` · Walkthrough: <LOOM_URL>` to the links bullet.
+- **LaTeX:** follow the comment at the bottom of `project-entry.tex`.
+- **LinkedIn:** add the Loom to Featured first, and append ` · Walkthrough: <LOOM_URL>` to the project description.
+- **GitHub/LinkedIn:** add the Loom as the first Featured item.
+
+These snippets are intentionally not active until a real Loom URL exists.
 
 ## LinkedIn
 
@@ -36,7 +49,7 @@ Do not compile a resume with `[LOOM_URL]` left in it.
 >
 > The bot is instructed to answer only from the KB, cite article IDs, ask clarifying questions when a report is vague, and escalate unsupported or risky requests instead of inventing fixes. I evaluated it on a 26-case synthetic test set. After fixing citation and scope gaps found in the first pass, final results were 26/26 behavior-correct, 16/16 fully grounded in-scope answers, 4/4 correct escalations, and 5/5 correct scope/safety refusals (first pass: 22/26 fully passing).
 >
-> Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Demo: [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a) · Walkthrough: [LOOM_URL]
+> Docs: [OBS Studio Support Docs](https://iyanu-industries.gitbook.io/iyanu-industries-docs) · Demo: [OBS Support Deflector](https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a)
 
 ## 30-second interview answer
 

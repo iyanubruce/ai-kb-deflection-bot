@@ -87,5 +87,5 @@ Do not fake it or edit the recording to hide a failure. Stop, note the failure, 
 2. Trim leading/trailing dead air in Loom so the final video is under 2:00.
 3. Title: **OBS Studio AI Support KB & Deflection Bot — 2-Minute Demo**
 4. Description: one sentence on what it is, plus the docs link (https://iyanu-industries.gitbook.io/iyanu-industries-docs), the bot link (https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a), and the repo link (https://github.com/iyanubruce/ai-kb-deflection-bot).
-5. Copy the Loom share link into `[LOOM_URL]` in the README, resume, and LinkedIn featured section.
+5. Copy the Loom share link into the README Project links table, the resume/LinkedIn snippets in `resume/project-entry.md` and `resume/project-entry.tex`, and the LinkedIn Featured section.
 6. Watch your own video once with sound before sharing; check that no stream keys, widget tokens, email notifications, or personal tabs are visible.

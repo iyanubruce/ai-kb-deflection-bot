@@ -57,10 +57,37 @@ OBS Studio is a strong target product for a senior technical support portfolio:
 | --- | --- | --- |
 | Public docs | <https://iyanu-industries.gitbook.io/iyanu-industries-docs> | Live |
 | Bot demo | <https://vdk-viber-runtime-prod.bot.botpress.host/edge/?botId=cab25aca-0825-4cff-9c56-3ee4f388e12a> | Live (Botpress Viber Webchat) |
-| Loom video | `[LOOM_URL]` | Add after recording |
+| Loom walkthrough | Pending recording — use `demo/loom-script.md` | Script and demo prompts ready; add link after recording |
 | Public repo | <https://github.com/iyanubruce/ai-kb-deflection-bot> | Live |
 
 > Tip: Use a bot link that works without special permissions. Test every link in a private/incognito window before applying.
+
+---
+
+## How it works
+
+```text
+kb/articles/*.md (15 articles) + kb/README.md
+        │
+        ├──▶ GitBook Git Sync ──▶ public docs site
+        │
+        └──▶ Botpress Viber Knowledge (16 files; Web Search off)
+                    │
+                    ▼
+        Behaviour instructions
+          Identity   → role, scope, grounding rules, triage, answer format
+          Communication → custom tone, concise replies, greeting, AI disclosure
+          Safety     → guardrails, citation requirement, escalation summary format
+          Memory     → off
+                    │
+                    ▼
+        Botpress Viber Webchat ──▶ public bot link
+                    │
+                    ▼
+        26-case evaluation (eval/) ──▶ results.csv ──▶ results-summary.md
+```
+
+The Markdown files are the single source of truth for both the public docs and the bot's knowledge. GitBook updates from GitHub when changes are pushed; Botpress requires re-uploading changed files. The bot answers only from those files, cites the article ID and title, asks targeted clarifying questions when a report is vague, and uses a structured escalation summary when the knowledge base does not cover the issue.
 
 ---
 
@@ -95,6 +122,17 @@ The published Botpress Viber agent was tested on all 26 cases in `eval/test-case
 **What changed after the first pass:** three answers omitted the explicit plain-text article citation and some fallback steps, and one roadmap/feature question was escalated instead of being politely declined with a pointer to official OBS channels. I added a mandatory citation/fallback final check to the instructions, resolved the conflict between the roadmap scope and escalation triggers, republished, and retested the four failed cases. All four passed on retest. One initial response (TC-18) was truncated by the test harness and was re-run and scored from the complete retest.
 
 These are **synthetic test-set results**, not production ticket deflection. Reviewers can inspect the test cases, rubric, raw scores, and notes in `eval/`.
+
+---
+
+## What I'd improve next
+
+- **Measure retrieval separately from answers.** Track retrieval hit rate and citation precision alongside answer quality, add a second reviewer for groundedness, and expand the test set as OBS releases change settings and UI paths.
+- **Connect a real support workflow.** Run a sandbox with a helpdesk channel or webchat analytics, define what counts as a resolved conversation, and track handoff rate, CSAT, and time-to-first-useful-reply instead of relying only on synthetic scores.
+- **Add a monitored human handoff.** Route escalation summaries into Botpress Desk or a ticketing webhook with clear priority mapping and response targets so the handoff is operational, not just formatted text.
+- **Close the KB feedback loop.** Turn unanswered questions, negative feedback, and "KB checked and gap" escalation fields into a weekly article backlog with an owner and review date.
+- **Add regression testing to CI.** Run `validate_kb.py` on every change and store evaluation history so prompt or article edits cannot silently reduce citation or escalation quality.
+- **Harden for production use.** Add PII redaction, consent and retention rules for transcripts, rate limiting, and multilingual coverage for the highest-volume support markets.
 
 ---
 
@@ -163,15 +201,15 @@ If a case fails, do not just edit the score. Fix one of these instead:
 - **Bot gives a long dump when the question is vague** → reinforce the clarifying-question rule.
 - **Bot tries to answer something unsafe/out of scope** → reinforce escalation/refusal rules.
 
-Record the before/after failure count in the Loom or README ("First pass: 21/26 behavior-correct; after prompt + 2 doc edits: 25/26"). That iteration story is exactly what senior support/AI operations roles want to see.
+Record the before/after failure count in the Loom or README ("First pass: 25/26 behavior-correct and 22/26 fully passing; after prompt fixes: 26/26 behavior-correct and 26/26 fully passing"). That iteration story is exactly what senior support/AI operations roles want to see.
 
 ### 5. Record the Loom
 
-Use `demo/loom-script.md`. Keep it under 2 minutes. Show the docs briefly, then let the bot answer one complex in-scope question, then show one correct escalation or refusal. End with your measured test-set numbers. Be explicit that they are from a synthetic evaluation set.
+Use `demo/loom-script.md`. Keep it under 2 minutes. Show the docs briefly, then let the bot answer one complex in-scope question, then show one correct escalation or refusal. End with your measured test-set numbers. Be explicit that they are from a synthetic evaluation set. The script and demo prompts are ready; the Loom itself is pending recording.
 
 ### 6. Add to resume and LinkedIn
 
-The evaluation metrics are already filled into `resume/project-entry.md` and `resume/project-entry.tex`. After recording the Loom, replace `[LOOM_URL]` and push. If you run the evaluation again and numbers change, update both files—do not leave stale metrics on a resume.
+The evaluation metrics, docs link, and bot link are already filled into `resume/project-entry.md` and `resume/project-entry.tex`, and the main bullets are placeholder-free. After recording the Loom, add the walkthrough link to the README Project links table, the optional snippets in `resume/project-entry.md`, the LaTeX comment in `resume/project-entry.tex`, and LinkedIn. If you run the evaluation again and numbers change, update both files—do not leave stale metrics on a resume.
 
 ---
 
@@ -208,9 +246,8 @@ Avoid saying "reduced ticket volume by XX%" unless you actually deployed it agai
 - [x] Public docs link works in a private window and lists all 15 articles
 - [x] GitHub repo homepage points to the live docs
 - [x] Bot link works in a private window and answers from the KB with article citations
-- [ ] Loom video is under 2:00, audio is clear, no secrets/tokens visible
+- [ ] Loom video is recorded, under 2:00, audio is clear, no secrets/tokens visible, and linked in README/resume/LinkedIn
 - [x] `eval/results.csv` is filled in and `scripts/score_eval.py` output is saved
-- [x] README has real links, evaluation summary, and an iteration note
-- [ ] Add a short "What I'd improve next" section to the README
-- [ ] Resume/LinkedIn bullets match the final evaluation summary
-- [ ] No unresolved placeholders like `[LOOM_URL]` remain
+- [x] README has real links, How it works, evaluation summary, iteration note, and "What I'd improve next"
+- [x] Resume/LinkedIn bullets match the final evaluation summary
+- [x] No unresolved placeholders remain in the README or resume/LinkedIn copy
